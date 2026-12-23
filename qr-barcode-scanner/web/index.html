@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>QR / Barcode Scanner</title>
+  <link rel="stylesheet" href="./css/style.css" />
+  <script src="https://unpkg.com/@zxing/library@0.21.3/umd/index.min.js"></script>
+</head>
+<body>
+  <main class="wrap">
+    <h1>Сканер QR та штрих-кодів</h1>
+    <p id="status" class="muted">Готово до роботи (камера або файл).</p>
+    <section class="card">
+      <div class="row">
+        <button id="btnStart" type="button">Увімкнути камеру</button>
+        <button id="btnStop" type="button" disabled>Зупинити</button>
+        <label class="file-btn">Завантажити фото<input id="fileInput" type="file" accept="image/*" hidden /></label>
+      </div>
+      <div class="video-box"><video id="video" playsinline muted></video></div>
+    </section>
+    <section class="card">
+      <h2>Результат</h2>
+      <div class="res-head">
+        <span id="formatBadge" class="badge">—</span>
+        <button id="btnCopy" type="button">Копіювати</button>
+      </div>
+      <pre id="result">Поки нічого не розпізнано.</pre>
+    </section>
+    <section class="card">
+      <h2>Історія</h2>
+      <ul id="history" class="history"></ul>
+    </section>
+  </main>
+  <script src="./js/app.js"></script>
+</body>
+</html>
